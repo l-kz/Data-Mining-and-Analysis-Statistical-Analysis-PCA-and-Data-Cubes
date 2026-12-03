@@ -1,0 +1,61 @@
+{
+  "name": "country-income",
+  "cubes": [
+    {
+      "name": "income_cube",
+      "label": "Income cube",
+      "sql_table": "country_income",
+      "dimensions": ["Region", "Age", "Online Shopper"],
+      "measures": ["Income"]
+    }
+  ],
+  "measures": [
+    {
+      "name": "Income",
+      "label": "Income",
+      "type": "number",
+      "attribute": "Income",
+      "aggregates": [
+        {"name": "sum", "type": "sum"},
+        {"name": "avg", "type": "avg"},
+        {"name": "min", "type": "min"},
+        {"name": "max", "type": "max"}
+      ]
+    }
+  ],
+  "dimensions": [
+    {
+      "name": "Region",
+      "label": "Region",
+      "levels": [
+        {
+          "name": "Region",
+          "label": "Region",
+          "attributes": ["Region"]
+        }
+      ]
+    },
+    {
+      "name": "Age",
+      "label": "Age",
+      "levels": [
+        {
+          "name": "Age",
+          "label": "Age",
+          "attributes": ["Age"]
+        }
+      ]
+    },
+    {
+      "name": "Online Shopper",
+      "label": "Online Shopper",
+      "levels": [
+        {
+          "name": "Online Shopper",
+          "label": "Online Shopper",
+          "attributes": ["Online Shopper"]
+        }
+      ]
+    }
+  ]
+}
